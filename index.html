@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Battle</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100e20;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:18px 0}
+.logo{font-size:34px;font-weight:900;color:#c5a5ff}
+header p{color:#aaa}
+h2{margin-top:28px}
+.editions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.edition{border:1px solid #55417d;border-radius:16px;padding:20px 8px;text-align:center;background:linear-gradient(145deg,#30204e,#19152c);cursor:pointer;min-height:105px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.edition span{font-size:27px}
+.edition strong{font-size:13px}
+.edition.selected{border:2px solid #c5a5ff;background:#49316e}
+.panel{background:#211b36;border-radius:17px;padding:18px;margin-top:18px}
+.options{display:flex;flex-wrap:wrap;gap:9px}
+.choice{background:#352b4c;color:white;border:1px solid #665080;border-radius:10px;padding:12px 15px;cursor:pointer}
+.choice.selected{background:#8656c9;border-color:#c5a5ff}
+button.main{width:100%;padding:16px;margin-top:20px;border:0;border-radius:13px;background:#a46be9;color:white;font-size:17px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+#message{text-align:center;color:#c5a5ff;margin-top:18px}
+.hidden{display:none!important}
+.small{color:#b9afca;font-size:13px;line-height:1.5}
+input{width:100%;padding:13px;margin:6px 0 12px;border:1px solid #665080;border-radius:10px;background:#171328;color:white;font-size:16px}
+input:focus{outline:2px solid #a46be9}
+label{font-size:13px;color:#d8c8f2}
+.track-card{background:linear-gradient(145deg,#30204e,#19152c);border:1px solid #665080;border-radius:17px;padding:20px;margin-top:16px}
+.track-number{font-size:13px;color:#c5a5ff}
+.player-placeholder{background:#171328;border:1px dashed #8063a5;padding:18px;border-radius:12px;text-align:center;margin:15px 0}
+.action{background:#49316e;border:1px solid #9670c5;color:white;padding:12px 15px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
+.secondary{background:#352b4c;border:1px solid #665080;color:white;padding:12px 15px;border-radius:10px;cursor:pointer}
+.score{display:flex;gap:10px}
+.score div{flex:1;background:#171328;padding:13px;border-radius:12px;text-align:center}
+.score strong{display:block;font-size:24px;color:#c5a5ff;margin-top:5px}
+.result{padding:14px;border-radius:12px;background:#171328;line-height:1.6;margin-top:14px}
+.correct{color:#8ee6a5}
+.wrong{color:#ffaaaa}
+.library-row{padding:12px 4px;border-bottom:1px solid #403454;font-size:14px}
+.library-row strong{color:#e4d5ff}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(min-width:700px){body{max-width:850px;margin:auto}.editions{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🎧 MUSIC BATTLE</div>
+ <p>LISTEN • GUESS • WIN</p>
+</header>
+
+<section id="home">
+ <h2>🎵 Kies jouw Edition</h2>
+ <div class="editions" id="editions">
+  <div class="edition" onclick="selectEdition(this,'Original')"><span>🎵</span><strong>Original</strong></div>
+  <div class="edition" onclick="selectEdition(this,'Guilty Pleasures')"><span>💜</span><strong>Guilty Pleasures</strong></div>
+  <div class="edition" onclick="selectEdition(this,'Summer Party')"><span>☀️</span><strong>Summer Party</strong></div>
+  <div class="edition" onclick="selectEdition(this,'100% NL')"><span>🇳🇱</span><strong>100% NL</strong></div>
+  <div class="edition" onclick="selectEdition(this,'Celebrations')"><span>🎉</span><strong>Celebrations</strong></div>
+  <div class="edition" onclick="selectEdition(this,'Battle of the Generations')"><span>⚡</span><strong>Battle of the Generations</strong></div>
+  <div class="edition" onclick="selectEdition(this,'Bingo')"><span>🎱</span><strong>Bingo</strong></div>
+  <div class="edition" onclick="selectEdition(this,'Flying Mic')"><span>🎤</span><strong>Flying Mic</strong></div>
+  <div class="edition" onclick="selectEdition(this,'Christmas')"><span>🎄</span><strong>Christmas</strong></div>
+  <div class="edition" onclick="selectEdition(this,'Movies & TV Soundtracks')"><span>🎬</span><strong>Movies & TV Soundtracks</strong></div>
+ </div>
+
+ <div class="panel">
+  <h3>🎶 Aantal liedjes</h3>
+  <div class="options">
+   <button class="choice selected" onclick="choose(this,'10','amount')">10</button>
+   <button class="choice" onclick="choose(this,'25','amount')">25</button>
+   <button class="choice" onclick="choose(this,'50','amount')">50</button>
+   <button class="choice" onclick="choose(this,'100','amount')">100</button>
+   <button class="choice" onclick="choose(this,'Onbeperkt','amount')">∞</button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>👥 Spelmodus</h3>
+  <div class="options">
+   <button class="choice selected" onclick="choose(this,'Solo','mode')">Solo</button>
+   <button class="choice" onclick="choose(this,'2 spelers','mode')">2 spelers</button>
+  </div>
+ </div>
+ <button class="main" onclick="startGame()">START MUSIC BATTLE 🎧</button>
+ <p id="message"></p>
+</section>
+
+<section id="game" class="hidden">
+ <div class="topline">
+  <h2>🎤 Flying Mic</h2>
+  <button class="secondary" onclick="backHome()">← Menu</button>
+ </div>
+ <p class="small" id="progress"></p>
+ <div class="score">
+  <div>Speler 1<strong id="score1">0</strong></div>
+  <div id="player2score" class="hidden">Speler 2<strong id="score2">0</strong></div>
+ </div>
+ <div class="track-card">
+  <div class="track-number" id="trackNumber"></div>
+  <h3>🎧 Luister naar het nummer</h3>
+  <p class="small">Luister naar het nummer en raad de titel, artiest en het jaartal.</p>
+
+  <div class="player-placeholder">
+   <button class="action" id="playButton" onclick="playSong()">▶️ SPEEL NUMMER</button>
+   <p class="small" id="audioMessage">Klik op de knop om Spotify te openen.</p>
+  </div>
+
+  <p class="small">Vul hieronder je antwoorden in:</p>
+  <label for="answerTitle">Naam van het liedje</label>
+  <input id="answerTitle" placeholder="Welke titel hoort erbij?">
+  <label for="answerArtist">Artiest</label>
+  <input id="answerArtist" placeholder="Wie zingt het nummer?">
+  <label for="answerYear">Jaartal</label>
+  <input id="answerYear" type="number" placeholder="Uit welk jaar komt het?">
+  <button class="main" id="checkButton" onclick="checkAnswer()">CONTROLEER ANTWOORD</button>
+  <div id="answerResult" class="result hidden"></div>
+  <button class="main hidden" id="nextButton" onclick="nextSong()">VOLGEND NUMMER ➜</button>
+ </div>
+</section>
+
+<section id="library" class="hidden">
+ <div class="topline">
+  <h2>📚 Flying Mic-bibliotheek</h2>
+  <button class="secondary" onclick="backHome()">← Menu</button>
+ </div>
+ <div class="panel">
+  <p id="libraryCount"></p>
+  <input id="searchSongs" placeholder="Zoek op titel of artiest..." oninput="showLibrary()">
+  <div id="libraryList"></div>
+ </div>
+</section>
+
+<script>
+const songs = [
+[1965,"I Can't Help Myself (Sugar Pie, Honey Bunch)","Four Tops"],
+[2010,"Animal","Neon Trees"],
+[2009,"Be My Lover","La Bouche"],
+[1973,"Dag Zuster Ursula","Rob De Nijs"],
+[2013,"Waves","Mr. Probz"],
+[1968,"(You Make Me Feel Like) A Natural Woman","Aretha Franklin"],
+[1974,"Mandy","Barry Manilow"],
+[2004,"Left Outside Alone","Anastacia"],
+[1993,"Mr. Jones","Counting Crows"],
+[2001,"Just Like a Pill","P!nk"],
+[1989,"Sweet Surrender","Wet Wet Wet"],
+[2023,"Forget Me","Lewis Capaldi"],
+[2017,"Anywhere","Rita Ora"],
+[2016,"This Is What You Came For","Calvin Harris; Rihanna"],
+[1988,"Eternal Flame","The Bangles; Susanna Hoffs"],
+[2023,"Slapeloosheid","Suzan & Freek"],
+[2012,"Hungry Eyes","Eric Carmen"],
+[1989,"Another Day in Paradise - 2016 Remaster","Phil Collins"],
+[2010,"Happiness","Alexis Jordan"],
+[2008,"Warwick Avenue","Duffy"],
+[2000,"Radio","The Corrs"],
+[2008,"If I Were a Boy","Beyoncé"],
+[1985,"Jeanny","Falco"],
+[2010,"Dancing On My Own","Robyn"],
+[1980,"Visite","Lenny Kuhr; Les Poppys"],
+[2000,"Suicide Is Painless","The Mash"],
+[1991,"Losing My Religion","R.E.M."],
+[1964,"Memories Are Made Of This","Dean Martin"],
+[2012,"Girl on Fire","Alicia Keys"],
+[2016,"Islands in the Stream","Dolly Parton; Kenny Rogers"],
+[2017,"Be the One","Dua Lipa"],
+[2009,"Haven't Met You Yet","Michael Bublé"],
+[2004,"Breakaway","Kelly Clarkson"],
+[1982,"Belle Hélène","Doe Maar"],
+[2020,"In Your Eyes","The Weeknd"],
+[1972,"Sylvia's Mother","Dr. Hook"],
+[2018,"Duurt Te Lang","Davina Michelle; Beste Zangers"],
+[1903,"O Sole Mio","Enrico Caruso"],
+[2007,"Iedereen Is Van De Wereld","The Scene"],
+[2016,"24K Magic","Bruno Mars"],
+[1991,"Fading Like A Flower (Every Time You Leave)","Roxette"],
+[2012,"Clown","Emeli Sandé"],
+[2012,"Buena Sera","Louis Prima"],
+[2003,"House of the Rising Sun","The Animals"],
+[1993,"Dreams","GABRIELLE"],
+[1959,"Blueberry Hill","Fats Domino"],
+[2002,"We Belong to the Night","Ellen Foley"],
+[1985,"If I Were A Rich Man","Roger Whittaker"],
+[1998,"When You're Gone","Bryan Adams; Melanie C"],
+[1989,"Sacrifice","Elton John"],
+[1968,"Massachusetts","Bee Gees"],
+[2021,"Last Train Home","John Mayer"],
+[2018,"Rockabye (feat. Sean Paul & Anne-Marie)","Clean Bandit; Anne-Marie; Sean Paul"],
+[2011,"A Boy Named Sue","Johnny Cash"],
+[2014,"Budapest","George Ezra"],
+[2025,"Ga Dan!","Roxy Dekker"],
+[2009,"De Liefde Van De Man Gaat Door De Maag (Worstjes Op M'n Borstjes)","Ria Valk"],
+[1989,"If I Could Turn Back Time","Cher"],
+[2005,"Goodbye My Lover","James Blunt"],
+[2017,"Wonderfull Days - Radio Edit","Charly Lownoise & Mental Theo"],
+[2024,"Stargazing","Myles Smith"],
+[2018,"You Say","Lauren Daigle"],
+[2023,"This World Is Our Home","Douwe Bob"],
+[1970,"Bridge Over Troubled Water","Simon & Garfunkel"],
+[1988,"Stop Loving You","TOTO"],
+[1973,"Long Train Runnin'","The Doobie Brothers"],
+[1985,"How Will I Know","Whitney Houston"],
+[1981,"Op Een Onbewoond Eiland","Kinderen voor Kinderen"],
+[2005,"My Humps - Single Version","Black Eyed Peas"],
+[2018,"Save The Last Dance For Me","The Cats"],
+[1995,"Lemon Tree","Fools Garden"],
+[1995,"Streets of Philadelphia - Single Edit","Bruce Springsteen"],
+[2007,"Can You Feel It","The Jacksons"],
+[2014,"Superheroes","The Script"],
+[2011,"No Mercy","Racoon"],
+[1997,"I Love to Love","Tina Charles"],
+[2013,"Hey Brother","Avicii"],
+[2007,"Makes Me Wonder","Maroon 5"],
+[1993,"Nooduitgang","Het Goede Doel"],
+[2010,"Ik Ben Gelukkig Zonder Jou","Conny Vandenbos"],
+[1995,"Scatman (ski-ba-bop-ba-dop-bop)","Scatman John"],
+[1989,"Lucky Lips","Cliff Richard & The Shadows"],
+[1995,"Laat me nu toch niet alleen","Clouseau"],
+[1998,"Woorden Zonder Woorden","De Kast"],
+[2022,"My Baby Just Cares for Me - 2012 Re-Issue","Nina Simone"],
+[1966,"Diana","Paul Anka"],
+[2020,"Love Not War (The Tampa Beat)","Jason Derulo; Nuka"],
+[1998,"Jambalaya (On The Bayou)","Hank Williams"],
+[1984,"I Want to Know What Love Is - 1999 Remaster","Foreigner"],
+[2002,"Beautiful","Christina Aguilera"],
+[2018,"Ain't Nobody (Loves Me Better) (feat. Jasmine Thompson)","Felix Jaehn; Jasmine Thompson"],
+[1994,"I Swear","All-4-One"],
+[2011,"Mr. Sandman","The Chordettes"],
+[2006,"Big Girl (You Are Beautiful)","MIKA"],
+[2022,"I'm Good (Blue)","David Guetta; Bebe Rexha"],
+[1996,"Long Haired Lover From Liverpool","Jimmy Osmond"],
+[2011,"De Trappelzak-Boogie","Drie Kleine Kleuters; De Jonkers En De Joffers"],
+[2011,"A Horse With No Name","America"],
+[2004,"La ballade des gens heureux","Gérard Lenorman"],
+[2013,"Saturday Night","Herman Brood"],
+[2010,"Dong-Dong-Di-Ki-Di-Gi-Dong","Golden Earring"],
+[1970,"Mexico","Zangeres Zonder Naam"],
+[1999,"My Name Is","Eminem"],
+[2024,"I Had Some Help (Feat. Morgan Wallen)","Post Malone; Morgan Wallen"],
+[2008,"The Rose","Bette Midler"],
+[1969,"Space Oddity - 2015 Remaster","David Bowie"],
+[2008,"Miracle","Ilse DeLange"],
+[1980,"Theme from Rawhide","The Blues Brothers"],
+[2025,"Ik Zing (feat. Snelle)","Zoë Livay; Snelle"],
+[1971,"Rosetta","Georgie Fame; Alan Price"],
+[1975,"The Opera","Dizzy Man's Band"],
+[2003,"Life for Rent","Dido"],
+[2001,"Broken Wings - Single Version","Mr. Mister"],
+[2011,"The A Team","Ed Sheeran"],
+[2001,"Hero","Enrique Iglesias"],
+[2021,"Bon Gepakt","Donnie; Rene Froger"],
+[2000,"7 Days","Craig David"],
+[1980,"Lay All Your Love On Me","ABBA"],
+[2017,"Coming Home","Sheppard"],
+[2006,"Hey Jude","The Beatles"],
+[2011,"Someone Like You","Adele"],
+[2009,"Whataya Want from Me","Adam Lambert"],
+[2021,"Too Much Love Will Kill You","Brian May"],
+[1994,"The Lion Sleeps Tonight (Wimoweh)","The Tokens"],
+[2007,"Vrienden Voor Het Leven","Jan Smit"],
+[1988,"Little Lies","Fleetwood Mac"],
+[1961,"Only the Lonely","Roy Orbison"],
+[1986,"Word Up","Cameo"],
+[2006,"You Know I'm No Good","Amy Winehouse"],
+[2002,"If You're Not The One","Daniel Bedingfield"],
+[2022,"In The Dark","Purple Disco Machine; Sophie and the Giants"],
+[1982,"Should I Stay or Should I Go - Remastered","The Clash"],
+[2010,"De Vlieger","André Hazes"],
+[2017,"A far l'amore comincia tu","Raffaella Carrà"],
+[1971,"Rose Garden","Lynn Anderson"],
+[2021,"Blijven Slapen","Snelle; Maan"],
+[2018,"Youngblood","5 Seconds of Summer"],
+[2009,"Brandend Zand","Anneke Gronloh"],
+[1979,"Radio","Dolly Dots"],
+[1997,"Don't Let Go (Love)","En Vogue"],
+[1998,"Father Figure - Remastered","George Michael"],
+[2014,"Chandelier","Sia"],
+[2005,"Speed of Sound","Coldplay"],
+[1968,"Everybody's Talkin' - From Midnight Cowboy","Harry Nilsson"],
+[1973,"Dirty Ol' Man","The Three Degrees"],
+[2019,"Lost Without You","Krezip"],
+[2017,"Whatever It Takes","Imagine Dragons"],
+[2000,"Rock DJ","Robbie Williams"],
+[1981,"Chanson d'amour","BZN"],
+[2020,"All We Got (feat. KIDDO)","Robin Schulz; KIDDO"],
+[2024,"Die With A Smile","Lady Gaga; Bruno Mars"],
+[2000,"De Kapitein Deel II","Acda en de Munnik"],
+[2006,"Chasing Cars","Snow Patrol"],
+[1966,"Strangers In The Night","Frank Sinatra"],
+[2019,"Arcade","Duncan Laurence"],
+[1954,"Unforgettable","Nat King Cole"],
+[1977,"She's Not There","Santana"],
+[1988,"Linda","Frank Boeijen Groep"],
+[1997,"As Long as You Love Me","Backstreet Boys"],
+[2016,"El Mismo Sol","Alvaro Soler; Nils Faller"],
+[1972,"Puppy Love","Donny Osmond"],
+[1964,"('Til) I Kissed You","The Everly Brothers"],
+[1965,"My Generation","The Who"],
+[1991,"Only You (And You Alone)","The Platters"],
+[2007,"Good God","Anouk"],
+[1992,"Tears in Heaven","Eric Clapton"],
+[1996,"It's All Coming Back to Me Now","Céline Dion"],
+[2010,"Peter","Sweet Sixteen"],
+[1977,"Mr. Blue Sky","Electric Light Orchestra"],
+[2021,"Foxie Foxtrot","Nico Haak; De Paniekzaaiers"],
+[2006,"Heart Of Glass","Blondie"],
+[2001,"All For You","Janet Jackson"],
+[2012,"Wouldn't It Be Nice","The Beach Boys"],
+[1978,"Da Ya Think I'm Sexy?","Rod Stewart"],
+[2013,"Another Love","Tom Odell"],
+[1993,"Blijf Bij Mij","Ruth Jacott; Paul de Leeuw"],
+[2010,"They Don't Play Our Love Song Anymore","Anita Meyer"],
+[1999,"Let's Get Loud","Jennifer Lopez"],
+[2002,"A Thousand Miles","Vanessa Carlton"],
+[1990,"More Than Words","Extreme"],
+[1992,"Stand By Your Man","Tammy Wynette"],
+[2004,"It's All Over Now - Original Single Mono Version","The Rolling Stones"],
+[1973,"Dream On","Aerosmith"],
+[2019,"Cruel Summer","Taylor Swift"],
+[1960,"Summertime Blues","Eddie Cochran"],
+[2007,"Apologize","OneRepublic"],
+[1976,"Kiss and Say Goodbye","The Manhattans"],
+[2006,"What Goes Around...Comes Around - Radio Edit","Justin Timberlake"],
+[2024,"Austin (Boots Stop Workin')","Dasha"],
+[1992,"Two Can Play That Game - Radio Edit","Bobby Brown; K-Klass"],
+[1957,"That'll Be The Day","Buddy Holly; The Crickets"],
+[1988,"Teardrops","Womack & Womack"],
+[1992,"Would I Lie To You?","Charles & Eddie"],
+[1984,"Forever Young","Alphaville"],
+[1998,"Binnen Zonder Kloppen","De Dijk"],
+[2018,"IJskoud","Nielson"],
+[1989,"The Reflex","Duran Duran"],
+[1984,"Let's Hear It for the Boy - From Footloose Soundtrack","Deniece Williams"],
+[1990,"All I Wanna Do Is Make Love To You","Heart"],
+[1999,"Jesus He Knows Me","Genesis"],
+[1986,"Livin' On A Prayer","Bon Jovi"],
+[1997,"'t Dondert En 't Bliksemt","Guus Meeuwis; Vagant"],
+[2025,"WHERE IS MY HUSBAND!","RAYE"],
+[2010,"Back It Up","Caro Emerald"],
+[1999,"Boom, Boom, Boom, Boom!!","Vengaboys"],
+[2006,"The Wall Street Shuffle","10cc"],
+[1996,"I Love You Always Forever","Donna Lewis"],
+[2012,"Sunrise","Simply Red"],
+[1998,"Liefs Uit Londen","BLØF"],
+[2004,"Blue Velvet","Bobby Vinton"],
+[2014,"Problem","Ariana Grande; Iggy Azalea"],
+[2001,"Independent Women, Pt. 1","Destiny's Child"],
+[2015,"What Do You Mean?","Justin Bieber"],
+[1984,"Drive","The Cars"],
+[2004,"Boulevard of Broken Dreams","Green Day"],
+[1963,"(You're The) Devil in Disguise","Elvis Presley"],
+[2005,"Het Land Van","Lange Frans; Baas B"],
+[2017,"Sign of the Times","Harry Styles"],
+[1971,"Family Affair - Single Version","Sly & The Family Stone"],
+[2008,"Thriller","Michael Jackson"],
+[2004,"Chariot","Gavin DeGraw"],
+[1997,"Stop","Spice Girls"],
+[2010,"Sophietje","Johnny Lion"],
+[1998,"Got the Feelin' - Radio Edit","Five"],
+[2001,"Via Con Dios","Les Paul & Mary Ford"],
+[2026,"Zwoele Zomernachten","Rutger van Barneveld"]
+];
+
+let edition='';
+let amount='10';
+let mode='Solo';
+let playlist=[];
+let current=0;
+let score1=0;
+let score2=0;
+let activePlayer=1;
+let checked=false;
+
+function selectEdition(element,name){
+ document.querySelectorAll('.edition').forEach(e=>e.classList.remove('selected'));
+ element.classList.add('selected');
+ edition=name;
+}
+
+function choose(element,value,type){
+ element.parentElement.querySelectorAll('.choice').forEach(e=>e.classList.remove('selected'));
+ element.classList.add('selected');
+ if(type==='amount') amount=value;
+ else mode=value;
+}
+
+function startGame(){
+ const message=document.getElementById('message');
+
+ if(!edition){
+  message.textContent='Kies eerst een Edition!';
+  return;
+ }
+
+ if(edition!=='Flying Mic'){
+  message.textContent='De muziekbibliotheek van '+edition+' voegen we later toe. Flying Mic is nu klaar om te spelen!';
+  return;
+ }
+
+ playlist=[...songs];
+ shuffle(playlist);
+
+ if(amount!=='Onbeperkt'){
+  playlist=playlist.slice(0,Number(amount));
+  const testSong=songs.find(s=>s[1]==="I Can't Help Myself (Sugar Pie, Honey Bunch)");
+  if(testSong && !playlist.includes(testSong)){
+   playlist[playlist.length-1]=testSong;
+   shuffle(playlist);
+  }
+ }
+
+ current=0;
+ score1=0;
+ score2=0;
+ activePlayer=1;
+
+ document.getElementById('score1').textContent='0';
+ document.getElementById('score2').textContent='0';
+ document.getElementById('player2score').classList.toggle('hidden',mode!=='2 spelers');
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('library').classList.add('hidden');
+ document.getElementById('game').classList.remove('hidden');
+
+ showSong();
+}
+
+function shuffle(list){
+ for(let i=list.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [list[i],list[j]]=[list[j],list[i]];
+ }
+}
+
+function showSong(){
+ if(current>=playlist.length){
+  finishGame();
+  return;
+ }
+
+ checked=false;
+ const song=playlist[current];
+
+ document.getElementById('progress').textContent=
+  'Nummer '+(current+1)+' van '+playlist.length+
+  (mode==='2 spelers'?' • Beurt van speler '+activePlayer:'');
+
+ document.getElementById('trackNumber').textContent='🎵 NUMMER '+(current+1);
+ document.getElementById('audioMessage').textContent='Klik op de knop om Spotify te openen.';
+
+ document.getElementById('answerTitle').value='';
+ document.getElementById('answerArtist').value='';
+ document.getElementById('answerYear').value='';
+ document.getElementById('answerResult').classList.add('hidden');
+ document.getElementById('nextButton').classList.add('hidden');
+ document.getElementById('checkButton').classList.remove('hidden');
+ document.getElementById('checkButton').disabled=false;
+ document.getElementById('playButton').disabled=false;
+}
+
+function playSong(){
+ const song=playlist[current];
+ const searchText=song[1]+' '+song[2];
+
+ const spotifyURL=
+  'https://open.spotify.com/search/'+
+  encodeURIComponent(searchText);
+
+ window.open(spotifyURL,'_blank');
+
+ document.getElementById('audioMessage').textContent=
+  'Spotify is geopend. Kies het juiste nummer en druk op Afspelen. Daarna kun je terug naar Music Battle.';
+}
+
+// Algemene controle: hoofdletters, kleine letters,
+// accenten, spaties en leestekens worden genegeerd.
+function normalize(value){
+ return String(value).toLowerCase().normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'')
+  .replace(/[^a-z0-9]/g,'');
+}
+
+// Bij artiestennamen worden &, en en and gelijk behandeld.
+function normalizeArtist(value){
+ return String(value).toLowerCase().normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'')
+  .replace(/\b(and|en)\b/g,' ')
+  .replace(/&/g,' ')
+  .replace(/;/g,' ')
+  .replace(/[^a-z0-9]/g,'');
+}
+
+function checkAnswer(){
+ if(checked)return;
+
+ const song=playlist[current];
+
+ const enteredTitle=normalize(document.getElementById('answerTitle').value);
+ const correctTitle=normalize(song[1]);
+
+ // Ook een titel zonder tekst tussen haakjes goedkeuren.
+ const titleWithoutParentheses=normalize(
+  song[1].replace(/\([^)]*\)/g,'')
+ );
+
+ const titleOK=
+  enteredTitle===correctTitle ||
+  enteredTitle===titleWithoutParentheses;
+
+ const artistAnswer=normalizeArtist(
+  document.getElementById('answerArtist').value
+ );
+
+ const artistParts=song[2].split(';');
+
+ // Een volledige artiestencombinatie of één van de artiesten is goed.
+ const artistOK=
+  artistAnswer===normalizeArtist(song[2]) ||
+  artistParts.some(a=>
+   artistAnswer===normalizeArtist(a.trim())
+  );
+
+ const yearOK=
+  Number(document.getElementById('answerYear').value)===Number(song[0]);
+
+ const points=(titleOK?1:0)+(artistOK?1:0)+(yearOK?1:0);
+
+ if(activePlayer===1)score1+=points;
+ else score2+=points;
+
+ document.getElementById('score1').textContent=score1;
+ document.getElementById('score2').textContent=score2;
+
+ const result=document.getElementById('answerResult');
+ result.classList.remove('hidden');
+
+ result.innerHTML=
+  '<strong>De juiste antwoorden:</strong><br>'+
+  'Titel: '+escapeHTML(song[1])+' '+mark(titleOK)+'<br>'+
+  'Artiest: '+escapeHTML(song[2])+' '+mark(artistOK)+'<br>'+
+  'Jaartal: '+song[0]+' '+mark(yearOK)+
+  '<hr>Je verdient <strong>'+points+' van de 3 punten</strong>.';
+
+ checked=true;
+ document.getElementById('checkButton').classList.add('hidden');
+ document.getElementById('nextButton').classList.remove('hidden');
+}
+
+function mark(ok){
+ return ok?
+  '<span class="correct">✓ goed</span>':
+  '<span class="wrong">✗ fout</span>';
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
+function nextSong(){
+ if(mode==='2 spelers'){
+  activePlayer=activePlayer===1?2:1;
+ }
+ current++;
+ showSong();
+}
+
+function finishGame(){
+ document.getElementById('game').innerHTML=
+  '<div class="panel"><h2>🏆 Music Battle afgelopen!</h2>'+
+  '<p>Je hebt alle '+playlist.length+' nummers gespeeld.</p>'+
+  '<h3>Speler 1: '+score1+' punten</h3>'+
+  (mode==='2 spelers'?'<h3>Speler 2: '+score2+' punten</h3>':'')+
+  '<button class="main" onclick="location.reload()">TERUG NAAR START</button></div>';
+}
+
+function backHome(){
+ document.getElementById('home').classList.remove('hidden');
+ document.getElementById('game').classList.add('hidden');
+ document.getElementById('library').classList.add('hidden');
+}
+
+function openLibrary(){
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('game').classList.add('hidden');
+ document.getElementById('library').classList.remove('hidden');
+ showLibrary();
+}
+
+function showLibrary(){
+ const search=normalize(document.getElementById('searchSongs').value);
+ const filtered=songs.filter(s=>normalize(s[1]+' '+s[2]).includes(search));
+
+ document.getElementById('libraryCount').textContent=
+  songs.length+' nummers in de Flying Mic-bibliotheek';
+
+ document.getElementById('libraryList').innerHTML=filtered.map(s=>
+  '<div class="library-row"><strong>'+escapeHTML(s[1])+'</strong><br>'+
+  escapeHTML(s[2])+' • '+s[0]+'</div>'
+ ).join('');
+}
+</script>
+</body>
+</html>
