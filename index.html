@@ -86,6 +86,7 @@ label{font-size:13px;color:#d8c8f2}
   </div>
  </div>
  <button class="main" onclick="startGame()">START MUSIC BATTLE 🎧</button>
+ <button class="secondary" style="width:100%;margin-top:12px" onclick="openLibrary()">📚 Bekijk liedjesbibliotheek</button>
  <p id="message"></p>
 </section>
 
@@ -102,11 +103,11 @@ label{font-size:13px;color:#d8c8f2}
  <div class="track-card">
   <div class="track-number" id="trackNumber"></div>
   <h3>🎧 Luister naar het nummer</h3>
-  <p class="small">Luister naar het nummer en raad de titel, artiest en het jaartal.</p>
+  <p class="small">Speel de Spotify-playlist op je telefoon af. De volgorde moet hetzelfde zijn als in dit spel.</p>
 
   <div class="player-placeholder">
-   <button class="action" id="playButton" onclick="playSong()">▶️ SPEEL NUMMER</button>
-   <p class="small" id="audioMessage">Klik op de knop om Spotify te openen.</p>
+   <strong>📱 Spotify op je telefoon</strong>
+   <p class="small">Start de playlist bij nummer 1. Speel het nummer af dat bij dit nummer in het spel hoort. Na het beantwoorden ga je in Spotify zelf naar het volgende nummer.</p>
   </div>
 
   <p class="small">Vul hieronder je antwoorden in:</p>
@@ -374,6 +375,71 @@ let score2=0;
 let activePlayer=1;
 let checked=false;
 
+const SAVE_KEY='musicBattleSaveV5';
+
+function saveBattleState(){
+ if(!playlist.length || current>=playlist.length)return;
+
+ const state={
+  playlist,current,score1,score2,activePlayer,checked,
+  edition,amount,mode,
+  title:document.getElementById('answerTitle').value,
+  artist:document.getElementById('answerArtist').value,
+  year:document.getElementById('answerYear').value,
+  result:document.getElementById('answerResult').innerHTML
+ };
+
+ try{
+  localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+ }catch(error){
+  console.log('Opslaan is niet gelukt:',error);
+ }
+}
+
+function restoreBattleState(){
+ const saved=localStorage.getItem(SAVE_KEY);
+ if(!saved)return;
+
+ try{
+  const state=JSON.parse(saved);
+  if(!Array.isArray(state.playlist)||!state.playlist.length)return;
+
+  playlist=state.playlist;
+  current=state.current;
+  score1=state.score1||0;
+  score2=state.score2||0;
+  activePlayer=state.activePlayer||1;
+  checked=state.checked||false;
+  edition=state.edition||'Flying Mic';
+  amount=state.amount||'10';
+  mode=state.mode||'Solo';
+
+  document.getElementById('score1').textContent=score1;
+  document.getElementById('score2').textContent=score2;
+  document.getElementById('player2score').classList.toggle('hidden',mode!=='2 spelers');
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('library').classList.add('hidden');
+  document.getElementById('game').classList.remove('hidden');
+
+  showSong();
+
+  document.getElementById('answerTitle').value=state.title||'';
+  document.getElementById('answerArtist').value=state.artist||'';
+  document.getElementById('answerYear').value=state.year||'';
+
+  if(state.checked){
+   checked=true;
+   document.getElementById('answerResult').innerHTML=state.result||'';
+   document.getElementById('answerResult').classList.remove('hidden');
+   document.getElementById('checkButton').classList.add('hidden');
+   document.getElementById('nextButton').classList.remove('hidden');
+  }
+
+ }catch(error){
+  console.log('Herstellen is niet gelukt:',error);
+ }
+}
+
 function selectEdition(element,name){
  document.querySelectorAll('.edition').forEach(e=>e.classList.remove('selected'));
  element.classList.add('selected');
@@ -383,7 +449,7 @@ function selectEdition(element,name){
 function choose(element,value,type){
  element.parentElement.querySelectorAll('.choice').forEach(e=>e.classList.remove('selected'));
  element.classList.add('selected');
- if(type==='amount') amount=value;
+ if(type==='amount')amount=value;
  else mode=value;
 }
 
@@ -400,22 +466,18 @@ function startGame(){
   return;
  }
 
+ // De Spotify-volgorde blijft behouden: er wordt niet gehusseld.
  playlist=[...songs];
- shuffle(playlist);
 
  if(amount!=='Onbeperkt'){
   playlist=playlist.slice(0,Number(amount));
-  const testSong=songs.find(s=>s[1]==="I Can't Help Myself (Sugar Pie, Honey Bunch)");
-  if(testSong && !playlist.includes(testSong)){
-   playlist[playlist.length-1]=testSong;
-   shuffle(playlist);
-  }
  }
 
  current=0;
  score1=0;
  score2=0;
  activePlayer=1;
+ checked=false;
 
  document.getElementById('score1').textContent='0';
  document.getElementById('score2').textContent='0';
@@ -425,13 +487,7 @@ function startGame(){
  document.getElementById('game').classList.remove('hidden');
 
  showSong();
-}
-
-function shuffle(list){
- for(let i=list.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [list[i],list[j]]=[list[j],list[i]];
- }
+ saveBattleState();
 }
 
 function showSong(){
@@ -448,48 +504,108 @@ function showSong(){
   (mode==='2 spelers'?' • Beurt van speler '+activePlayer:'');
 
  document.getElementById('trackNumber').textContent='🎵 NUMMER '+(current+1);
- document.getElementById('audioMessage').textContent='Klik op de knop om Spotify te openen.';
-
  document.getElementById('answerTitle').value='';
  document.getElementById('answerArtist').value='';
  document.getElementById('answerYear').value='';
  document.getElementById('answerResult').classList.add('hidden');
+ document.getElementById('answerResult').innerHTML='';
  document.getElementById('nextButton').classList.add('hidden');
  document.getElementById('checkButton').classList.remove('hidden');
  document.getElementById('checkButton').disabled=false;
- document.getElementById('playButton').disabled=false;
+
+ saveBattleState();
 }
 
-function playSong(){
- const song=playlist[current];
- const searchText=song[1]+' '+song[2];
-
- const spotifyURL=
-  'https://open.spotify.com/search/'+
-  encodeURIComponent(searchText);
-
- window.open(spotifyURL,'_blank');
-
- document.getElementById('audioMessage').textContent=
-  'Spotify is geopend. Kies het juiste nummer en druk op Afspelen. Daarna kun je terug naar Music Battle.';
-}
-
-// Algemene controle: hoofdletters, kleine letters,
-// accenten, spaties en leestekens worden genegeerd.
+// Maakt hoofdletters, accenten, leestekens en spaties onbelangrijk.
 function normalize(value){
- return String(value).toLowerCase().normalize('NFD')
+ return String(value||'')
+  .toLowerCase()
+  .normalize('NFD')
   .replace(/[\u0300-\u036f]/g,'')
   .replace(/[^a-z0-9]/g,'');
 }
 
-// Bij artiestennamen worden &, en en and gelijk behandeld.
-function normalizeArtist(value){
- return String(value).toLowerCase().normalize('NFD')
-  .replace(/[\u0300-\u036f]/g,'')
-  .replace(/\b(and|en)\b/g,' ')
-  .replace(/&/g,' ')
-  .replace(/;/g,' ')
-  .replace(/[^a-z0-9]/g,'');
+// Vergelijkt twee antwoorden en staat een kleine typefout toe.
+function isCloseMatch(answer,correct){
+ answer=normalize(answer);
+ correct=normalize(correct);
+
+ if(!answer||!correct)return false;
+ if(answer===correct)return true;
+
+ // Een kleine typefout: één teken verschil.
+ const distance=editDistance(answer,correct);
+
+ if(Math.min(answer.length,correct.length)>=5 && distance<=1)return true;
+
+ // Bij langere antwoorden mogen maximaal twee tekens verschillen.
+ if(Math.min(answer.length,correct.length)>=12 && distance<=2)return true;
+
+ return false;
+}
+
+// Levenshtein-afstand: telt hoeveel kleine wijzigingen nodig zijn.
+function editDistance(a,b){
+ const matrix=[];
+
+ for(let i=0;i<=a.length;i++){
+  matrix[i]=[i];
+ }
+
+ for(let j=0;j<=b.length;j++){
+  matrix[0][j]=j;
+ }
+
+ for(let i=1;i<=a.length;i++){
+  for(let j=1;j<=b.length;j++){
+   const cost=a[i-1]===b[j-1]?0:1;
+
+   matrix[i][j]=Math.min(
+    matrix[i-1][j]+1,
+    matrix[i][j-1]+1,
+    matrix[i-1][j-1]+cost
+   );
+  }
+ }
+
+ return matrix[a.length][b.length];
+}
+
+// Haalt optionele tekst tussen haakjes uit een titel.
+function titleVariants(title){
+ const variants=[title];
+
+ const withoutParentheses=title.replace(/\([^)]*\)/g,' ');
+ variants.push(withoutParentheses);
+
+ // Ook de tekst tussen haakjes als optioneel behandelen,
+ // bijvoorbeeld bij "(You're The) Devil in Disguise".
+ const withoutBrackets=title.replace(/[()]/g,' ');
+ variants.push(withoutBrackets);
+
+ return [...new Set(variants)];
+}
+
+function titleMatches(answer,title){
+ if(!normalize(answer))return false;
+
+ return titleVariants(title).some(variant=>
+  isCloseMatch(answer,variant)
+ );
+}
+
+function artistMatches(answer,artists){
+ if(!normalize(answer))return false;
+
+ // Alle artiesten samen mogen ook worden ingevuld.
+ if(isCloseMatch(answer,artists))return true;
+
+ // Of één van de artiesten afzonderlijk.
+ const artistParts=artists.split(';');
+
+ return artistParts.some(artist=>
+  isCloseMatch(answer,artist.trim())
+ );
 }
 
 function checkAnswer(){
@@ -497,33 +613,13 @@ function checkAnswer(){
 
  const song=playlist[current];
 
- const enteredTitle=normalize(document.getElementById('answerTitle').value);
- const correctTitle=normalize(song[1]);
+ const enteredTitle=document.getElementById('answerTitle').value;
+ const enteredArtist=document.getElementById('answerArtist').value;
+ const enteredYear=document.getElementById('answerYear').value;
 
- // Ook een titel zonder tekst tussen haakjes goedkeuren.
- const titleWithoutParentheses=normalize(
-  song[1].replace(/\([^)]*\)/g,'')
- );
-
- const titleOK=
-  enteredTitle===correctTitle ||
-  enteredTitle===titleWithoutParentheses;
-
- const artistAnswer=normalizeArtist(
-  document.getElementById('answerArtist').value
- );
-
- const artistParts=song[2].split(';');
-
- // Een volledige artiestencombinatie of één van de artiesten is goed.
- const artistOK=
-  artistAnswer===normalizeArtist(song[2]) ||
-  artistParts.some(a=>
-   artistAnswer===normalizeArtist(a.trim())
-  );
-
- const yearOK=
-  Number(document.getElementById('answerYear').value)===Number(song[0]);
+ const titleOK=titleMatches(enteredTitle,song[1]);
+ const artistOK=artistMatches(enteredArtist,song[2]);
+ const yearOK=Number(enteredYear)===Number(song[0]);
 
  const points=(titleOK?1:0)+(artistOK?1:0)+(yearOK?1:0);
 
@@ -546,33 +642,29 @@ function checkAnswer(){
  checked=true;
  document.getElementById('checkButton').classList.add('hidden');
  document.getElementById('nextButton').classList.remove('hidden');
+ saveBattleState();
 }
 
 function mark(ok){
- return ok?
-  '<span class="correct">✓ goed</span>':
-  '<span class="wrong">✗ fout</span>';
+ return ok?'<span class="correct">✓ goed</span>':'<span class="wrong">✗ fout</span>';
 }
 
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[c]));
 }
 
 function nextSong(){
- if(mode==='2 spelers'){
-  activePlayer=activePlayer===1?2:1;
- }
+ if(mode==='2 spelers')activePlayer=activePlayer===1?2:1;
  current++;
  showSong();
+ saveBattleState();
 }
 
 function finishGame(){
+ localStorage.removeItem(SAVE_KEY);
+
  document.getElementById('game').innerHTML=
   '<div class="panel"><h2>🏆 Music Battle afgelopen!</h2>'+
   '<p>Je hebt alle '+playlist.length+' nummers gespeeld.</p>'+
@@ -606,6 +698,21 @@ function showLibrary(){
   escapeHTML(s[2])+' • '+s[0]+'</div>'
  ).join('');
 }
+
+// Sla antwoorden en voortgang automatisch op.
+document.addEventListener('input',saveBattleState);
+
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden')saveBattleState();
+});
+
+window.addEventListener('pagehide',saveBattleState);
+
+// Herstel het spel wanneer de pagina opnieuw wordt geopend.
+window.addEventListener('pageshow',restoreBattleState);
+
+// Herstel ook wanneer de website voor het eerst wordt geopend.
+restoreBattleState();
 </script>
 </body>
 </html>
