@@ -107,7 +107,7 @@ label{font-size:13px;color:#d8c8f2}
 
   <div class="player-placeholder">
    <strong>📱 Spotify op je telefoon</strong>
-   <p class="small">Start de playlist bij nummer 1. Speel het nummer af dat bij dit nummer in het spel hoort. Na het beantwoorden ga je in Spotify zelf naar het volgende nummer.</p>
+   <p class="small">Start de playlist bij nummer 1. Na het beantwoorden ga je in Spotify zelf naar het volgende nummer.</p>
   </div>
 
   <p class="small">Vul hieronder je antwoorden in:</p>
@@ -142,7 +142,7 @@ const songs = [
 [2009,"Be My Lover","La Bouche"],
 [1973,"Dag Zuster Ursula","Rob De Nijs"],
 [2013,"Waves","Mr. Probz"],
-[1968,"(You Make Me Feel Like) A Natural Woman","Aretha Franklin"],
+[1967,"(You Make Me Feel Like) A Natural Woman","Aretha Franklin"],
 [1974,"Mandy","Barry Manilow"],
 [2004,"Left Outside Alone","Anastacia"],
 [1993,"Mr. Jones","Counting Crows"],
@@ -162,7 +162,7 @@ const songs = [
 [1985,"Jeanny","Falco"],
 [2010,"Dancing On My Own","Robyn"],
 [1980,"Visite","Lenny Kuhr; Les Poppys"],
-[2000,"Suicide Is Painless","The Mash"],
+[1970,"Suicide Is Painless","The Mash"],
 [1991,"Losing My Religion","R.E.M."],
 [1964,"Memories Are Made Of This","Dean Martin"],
 [2012,"Girl on Fire","Alicia Keys"],
@@ -206,7 +206,7 @@ const songs = [
 [1985,"How Will I Know","Whitney Houston"],
 [1981,"Op Een Onbewoond Eiland","Kinderen voor Kinderen"],
 [2005,"My Humps - Single Version","Black Eyed Peas"],
-[2018,"Save The Last Dance For Me","The Cats"],
+[1977,"Save The Last Dance For Me","The Cats"],
 [1995,"Lemon Tree","Fools Garden"],
 [1995,"Streets of Philadelphia - Single Edit","Bruce Springsteen"],
 [2007,"Can You Feel It","The Jacksons"],
@@ -237,7 +237,7 @@ const songs = [
 [2011,"A Horse With No Name","America"],
 [2004,"La ballade des gens heureux","Gérard Lenorman"],
 [2013,"Saturday Night","Herman Brood"],
-[2010,"Dong-Dong-Di-Ki-Di-Gi-Dong","Golden Earring"],
+[1968,"Dong-Dong-Di-Ki-Di-Gi-Dong","Golden Earring"],
 [1970,"Mexico","Zangeres Zonder Naam"],
 [1999,"My Name Is","Eminem"],
 [2024,"I Had Some Help (Feat. Morgan Wallen)","Post Malone; Morgan Wallen"],
@@ -375,12 +375,10 @@ let score2=0;
 let activePlayer=1;
 let checked=false;
 
-// Nieuwe opslagnaam: oude opgeslagen spelrondes worden niet gebruikt.
-const SAVE_KEY='musicBattleSaveV6';
+const SAVE_KEY='musicBattleSaveV7';
 
 function saveBattleState(){
  if(!playlist.length || current>=playlist.length)return;
-
  const state={
   playlist,current,score1,score2,activePlayer,checked,
   edition,amount,mode,
@@ -389,7 +387,6 @@ function saveBattleState(){
   year:document.getElementById('answerYear').value,
   result:document.getElementById('answerResult').innerHTML
  };
-
  try{
   localStorage.setItem(SAVE_KEY,JSON.stringify(state));
  }catch(error){
@@ -412,21 +409,16 @@ function choose(element,value,type){
 
 function startGame(){
  const message=document.getElementById('message');
-
  if(!edition){
   message.textContent='Kies eerst een Edition!';
   return;
  }
-
  if(edition!=='Flying Mic'){
   message.textContent='De muziekbibliotheek van '+edition+' voegen we later toe. Flying Mic is nu klaar om te spelen!';
   return;
  }
 
- // Wis de vorige spelronde en begin altijd opnieuw bij het eerste liedje.
  localStorage.removeItem(SAVE_KEY);
-
- // Kopieer de volledige liedjeslijst in de oorspronkelijke Spotify-volgorde.
  playlist=songs.map(song=>[...song]);
 
  if(amount!=='Onbeperkt'){
@@ -455,10 +447,7 @@ function showSong(){
   finishGame();
   return;
  }
-
  checked=false;
-
- // Het antwoord wordt altijd opgehaald bij het huidige nummer.
  const song=playlist[current];
 
  document.getElementById('progress').textContent=
@@ -474,7 +463,6 @@ function showSong(){
  document.getElementById('nextButton').classList.add('hidden');
  document.getElementById('checkButton').classList.remove('hidden');
  document.getElementById('checkButton').disabled=false;
-
  saveBattleState();
 }
 
@@ -489,33 +477,21 @@ function normalize(value){
 function isCloseMatch(answer,correct){
  answer=normalize(answer);
  correct=normalize(correct);
-
  if(!answer||!correct)return false;
  if(answer===correct)return true;
-
  const distance=editDistance(answer,correct);
-
  if(Math.min(answer.length,correct.length)>=5 && distance<=1)return true;
  if(Math.min(answer.length,correct.length)>=12 && distance<=2)return true;
-
  return false;
 }
 
 function editDistance(a,b){
  const matrix=[];
-
- for(let i=0;i<=a.length;i++){
-  matrix[i]=[i];
- }
-
- for(let j=0;j<=b.length;j++){
-  matrix[0][j]=j;
- }
-
+ for(let i=0;i<=a.length;i++)matrix[i]=[i];
+ for(let j=0;j<=b.length;j++)matrix[0][j]=j;
  for(let i=1;i<=a.length;i++){
   for(let j=1;j<=b.length;j++){
    const cost=a[i-1]===b[j-1]?0:1;
-
    matrix[i][j]=Math.min(
     matrix[i-1][j]+1,
     matrix[i][j-1]+1,
@@ -523,7 +499,6 @@ function editDistance(a,b){
    );
   }
  }
-
  return matrix[a.length][b.length];
 }
 
@@ -541,27 +516,19 @@ function titleMatches(answer,title){
 
 function artistMatches(answer,artists){
  if(!normalize(answer))return false;
-
  if(isCloseMatch(answer,artists))return true;
-
  const artistParts=artists.split(';');
-
- return artistParts.some(artist=>
-  isCloseMatch(answer,artist.trim())
- );
+ return artistParts.some(artist=>isCloseMatch(answer,artist.trim()));
 }
 
 function checkAnswer(){
  if(checked)return;
-
  if(!playlist.length || !playlist[current]){
   alert('Er is geen huidig nummer gevonden. Start een nieuw spel.');
   return;
  }
 
- // Haal het nummer op dat daadwerkelijk op het scherm aan de beurt is.
  const song=playlist[current];
-
  const enteredTitle=document.getElementById('answerTitle').value;
  const enteredArtist=document.getElementById('answerArtist').value;
  const enteredYear=document.getElementById('answerYear').value;
@@ -569,7 +536,6 @@ function checkAnswer(){
  const titleOK=titleMatches(enteredTitle,song[1]);
  const artistOK=artistMatches(enteredArtist,song[2]);
  const yearOK=Number(enteredYear)===Number(song[0]);
-
  const points=(titleOK?1:0)+(artistOK?1:0)+(yearOK?1:0);
 
  if(activePlayer===1)score1+=points;
@@ -580,7 +546,6 @@ function checkAnswer(){
 
  const result=document.getElementById('answerResult');
  result.classList.remove('hidden');
-
  result.innerHTML=
   '<strong>De juiste antwoorden:</strong><br>'+
   'Titel: '+escapeHTML(song[1])+' '+mark(titleOK)+'<br>'+
@@ -606,7 +571,6 @@ function escapeHTML(value){
 
 function nextSong(){
  if(!checked)return;
-
  if(mode==='2 spelers')activePlayer=activePlayer===1?2:1;
  current++;
  showSong();
@@ -615,7 +579,6 @@ function nextSong(){
 
 function finishGame(){
  localStorage.removeItem(SAVE_KEY);
-
  document.getElementById('game').innerHTML=
   '<div class="panel"><h2>🏆 Music Battle afgelopen!</h2>'+
   '<p>Je hebt alle '+playlist.length+' nummers gespeeld.</p>'+
@@ -640,26 +603,19 @@ function openLibrary(){
 function showLibrary(){
  const search=normalize(document.getElementById('searchSongs').value);
  const filtered=songs.filter(s=>normalize(s[1]+' '+s[2]).includes(search));
-
  document.getElementById('libraryCount').textContent=
   songs.length+' nummers in de Flying Mic-bibliotheek';
-
  document.getElementById('libraryList').innerHTML=filtered.map(s=>
   '<div class="library-row"><strong>'+escapeHTML(s[1])+'</strong><br>'+
   escapeHTML(s[2])+' • '+s[0]+'</div>'
  ).join('');
 }
 
-// Bewaar de huidige spelvoortgang, maar herstel nooit automatisch een oude ronde.
 document.addEventListener('input',saveBattleState);
-
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='hidden')saveBattleState();
 });
-
 window.addEventListener('pagehide',saveBattleState);
-
-// Let op: er staat bewust geen automatische restoreBattleState() meer.
 </script>
 </body>
 </html>
