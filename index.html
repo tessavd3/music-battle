@@ -104,12 +104,10 @@ label{font-size:13px;color:#d8c8f2}
   <div class="track-number" id="trackNumber"></div>
   <h3>🎧 Luister naar het nummer</h3>
   <p class="small">Speel de Spotify-playlist op je telefoon af. De volgorde moet hetzelfde zijn als in dit spel.</p>
-
   <div class="player-placeholder">
    <strong>📱 Spotify op je telefoon</strong>
    <p class="small">Start de playlist bij nummer 1. Na het beantwoorden ga je in Spotify zelf naar het volgende nummer.</p>
   </div>
-
   <p class="small">Vul hieronder je antwoorden in:</p>
   <label for="answerTitle">Naam van het liedje</label>
   <input id="answerTitle" placeholder="Welke titel hoort erbij?">
@@ -154,7 +152,7 @@ const songs = [
 [1988,"Eternal Flame","The Bangles; Susanna Hoffs"],
 [2023,"Slapeloosheid","Suzan & Freek"],
 [2012,"Hungry Eyes","Eric Carmen"],
-[1989,"Another Day in Paradise - 2016 Remaster","Phil Collins"],
+[1989,"Another Day in Paradise","Phil Collins"],
 [2010,"Happiness","Alexis Jordan"],
 [2008,"Warwick Avenue","Duffy"],
 [2000,"Radio","The Corrs"],
@@ -166,7 +164,7 @@ const songs = [
 [1991,"Losing My Religion","R.E.M."],
 [1964,"Memories Are Made Of This","Dean Martin"],
 [2012,"Girl on Fire","Alicia Keys"],
-[2016,"Islands in the Stream","Dolly Parton; Kenny Rogers"],
+[1983,"Islands in the Stream","Dolly Parton; Kenny Rogers"],
 [2017,"Be the One","Dua Lipa"],
 [2009,"Haven't Met You Yet","Michael Bublé"],
 [2004,"Breakaway","Kelly Clarkson"],
@@ -179,24 +177,24 @@ const songs = [
 [2016,"24K Magic","Bruno Mars"],
 [1991,"Fading Like A Flower (Every Time You Leave)","Roxette"],
 [2012,"Clown","Emeli Sandé"],
-[2012,"Buena Sera","Louis Prima"],
+[1956,"Buona Sera","Louis Prima"],
 [2003,"House of the Rising Sun","The Animals"],
 [1993,"Dreams","GABRIELLE"],
 [1959,"Blueberry Hill","Fats Domino"],
-[2002,"We Belong to the Night","Ellen Foley"],
-[1985,"If I Were A Rich Man","Roger Whittaker"],
+[1979,"We Belong to the Night","Ellen Foley"],
+[1967,"If I Were A Rich Man","Roger Whittaker"],
 [1998,"When You're Gone","Bryan Adams; Melanie C"],
 [1989,"Sacrifice","Elton John"],
 [1968,"Massachusetts","Bee Gees"],
 [2021,"Last Train Home","John Mayer"],
 [2018,"Rockabye (feat. Sean Paul & Anne-Marie)","Clean Bandit; Anne-Marie; Sean Paul"],
-[2011,"A Boy Named Sue","Johnny Cash"],
+[1969,"A Boy Named Sue","Johnny Cash"],
 [2014,"Budapest","George Ezra"],
 [2025,"Ga Dan!","Roxy Dekker"],
-[2009,"De Liefde Van De Man Gaat Door De Maag (Worstjes Op M'n Borstjes)","Ria Valk"],
+[1975,"De Liefde Van De Man Gaat Door De Maag","Ria Valk"],
 [1989,"If I Could Turn Back Time","Cher"],
-[2005,"Goodbye My Lover","James Blunt"],
-[2017,"Wonderfull Days - Radio Edit","Charly Lownoise & Mental Theo"],
+[2004,"Goodbye My Lover","James Blunt"],
+[1995,"Wonderful Days","Charly Lownoise & Mental Theo"],
 [2024,"Stargazing","Myles Smith"],
 [2018,"You Say","Lauren Daigle"],
 [2023,"This World Is Our Home","Douwe Bob"],
@@ -205,10 +203,10 @@ const songs = [
 [1973,"Long Train Runnin'","The Doobie Brothers"],
 [1985,"How Will I Know","Whitney Houston"],
 [1981,"Op Een Onbewoond Eiland","Kinderen voor Kinderen"],
-[2005,"My Humps - Single Version","Black Eyed Peas"],
+[2005,"My Humps","Black Eyed Peas"],
 [1977,"Save The Last Dance For Me","The Cats"],
 [1995,"Lemon Tree","Fools Garden"],
-[1995,"Streets of Philadelphia - Single Edit","Bruce Springsteen"],
+[1995,"Streets of Philadelphia","Bruce Springsteen"],
 [2007,"Can You Feel It","The Jacksons"],
 [2014,"Superheroes","The Script"],
 [2011,"No Mercy","Racoon"],
@@ -217,17 +215,17 @@ const songs = [
 [2007,"Makes Me Wonder","Maroon 5"],
 [1993,"Nooduitgang","Het Goede Doel"],
 [2010,"Ik Ben Gelukkig Zonder Jou","Conny Vandenbos"],
-[1995,"Scatman (ski-ba-bop-ba-dop-bop)","Scatman John"],
+[1995,"Scatman","Scatman John"],
 [1989,"Lucky Lips","Cliff Richard & The Shadows"],
 [1995,"Laat me nu toch niet alleen","Clouseau"],
 [1998,"Woorden Zonder Woorden","De Kast"],
-[2022,"My Baby Just Cares for Me - 2012 Re-Issue","Nina Simone"],
+[2022,"My Baby Just Cares for Me","Nina Simone"],
 [1966,"Diana","Paul Anka"],
 [2020,"Love Not War (The Tampa Beat)","Jason Derulo; Nuka"],
 [1998,"Jambalaya (On The Bayou)","Hank Williams"],
-[1984,"I Want to Know What Love Is - 1999 Remaster","Foreigner"],
+[1984,"I Want to Know What Love Is","Foreigner"],
 [2002,"Beautiful","Christina Aguilera"],
-[2018,"Ain't Nobody (Loves Me Better) (feat. Jasmine Thompson)","Felix Jaehn; Jasmine Thompson"],
+[2018,"Ain't Nobody (Loves Me Better)","Felix Jaehn; Jasmine Thompson"],
 [1994,"I Swear","All-4-One"],
 [2011,"Mr. Sandman","The Chordettes"],
 [2006,"Big Girl (You Are Beautiful)","MIKA"],
@@ -240,16 +238,16 @@ const songs = [
 [1968,"Dong-Dong-Di-Ki-Di-Gi-Dong","Golden Earring"],
 [1970,"Mexico","Zangeres Zonder Naam"],
 [1999,"My Name Is","Eminem"],
-[2024,"I Had Some Help (Feat. Morgan Wallen)","Post Malone; Morgan Wallen"],
+[2024,"I Had Some Help","Post Malone; Morgan Wallen"],
 [2008,"The Rose","Bette Midler"],
-[1969,"Space Oddity - 2015 Remaster","David Bowie"],
+[1969,"Space Oddity","David Bowie"],
 [2008,"Miracle","Ilse DeLange"],
 [1980,"Theme from Rawhide","The Blues Brothers"],
-[2025,"Ik Zing (feat. Snelle)","Zoë Livay; Snelle"],
+[2025,"Ik Zing","Zoë Livay; Snelle"],
 [1971,"Rosetta","Georgie Fame; Alan Price"],
 [1975,"The Opera","Dizzy Man's Band"],
 [2003,"Life for Rent","Dido"],
-[2001,"Broken Wings - Single Version","Mr. Mister"],
+[2001,"Broken Wings","Mr. Mister"],
 [2011,"The A Team","Ed Sheeran"],
 [2001,"Hero","Enrique Iglesias"],
 [2021,"Bon Gepakt","Donnie; Rene Froger"],
@@ -260,7 +258,7 @@ const songs = [
 [2011,"Someone Like You","Adele"],
 [2009,"Whataya Want from Me","Adam Lambert"],
 [2021,"Too Much Love Will Kill You","Brian May"],
-[1994,"The Lion Sleeps Tonight (Wimoweh)","The Tokens"],
+[1994,"The Lion Sleeps Tonight","The Tokens"],
 [2007,"Vrienden Voor Het Leven","Jan Smit"],
 [1988,"Little Lies","Fleetwood Mac"],
 [1961,"Only the Lonely","Roy Orbison"],
@@ -268,7 +266,7 @@ const songs = [
 [2006,"You Know I'm No Good","Amy Winehouse"],
 [2002,"If You're Not The One","Daniel Bedingfield"],
 [2022,"In The Dark","Purple Disco Machine; Sophie and the Giants"],
-[1982,"Should I Stay or Should I Go - Remastered","The Clash"],
+[1982,"Should I Stay or Should I Go","The Clash"],
 [2010,"De Vlieger","André Hazes"],
 [2017,"A far l'amore comincia tu","Raffaella Carrà"],
 [1971,"Rose Garden","Lynn Anderson"],
@@ -277,16 +275,16 @@ const songs = [
 [2009,"Brandend Zand","Anneke Gronloh"],
 [1979,"Radio","Dolly Dots"],
 [1997,"Don't Let Go (Love)","En Vogue"],
-[1998,"Father Figure - Remastered","George Michael"],
+[1998,"Father Figure","George Michael"],
 [2014,"Chandelier","Sia"],
 [2005,"Speed of Sound","Coldplay"],
-[1968,"Everybody's Talkin' - From Midnight Cowboy","Harry Nilsson"],
+[1968,"Everybody's Talkin'","Harry Nilsson"],
 [1973,"Dirty Ol' Man","The Three Degrees"],
 [2019,"Lost Without You","Krezip"],
 [2017,"Whatever It Takes","Imagine Dragons"],
 [2000,"Rock DJ","Robbie Williams"],
 [1981,"Chanson d'amour","BZN"],
-[2020,"All We Got (feat. KIDDO)","Robin Schulz; KIDDO"],
+[2020,"All We Got","Robin Schulz; KIDDO"],
 [2024,"Die With A Smile","Lady Gaga; Bruno Mars"],
 [2000,"De Kapitein Deel II","Acda en de Munnik"],
 [2006,"Chasing Cars","Snow Patrol"],
@@ -298,70 +296,70 @@ const songs = [
 [1997,"As Long as You Love Me","Backstreet Boys"],
 [2016,"El Mismo Sol","Alvaro Soler; Nils Faller"],
 [1972,"Puppy Love","Donny Osmond"],
-[1964,"('Til) I Kissed You","The Everly Brothers"],
+[1959,"('Til) I Kissed You","The Everly Brothers"],
 [1965,"My Generation","The Who"],
-[1991,"Only You (And You Alone)","The Platters"],
+[1955,"Only You (And You Alone)","The Platters"],
 [2007,"Good God","Anouk"],
 [1992,"Tears in Heaven","Eric Clapton"],
 [1996,"It's All Coming Back to Me Now","Céline Dion"],
 [2010,"Peter","Sweet Sixteen"],
 [1977,"Mr. Blue Sky","Electric Light Orchestra"],
-[2021,"Foxie Foxtrot","Nico Haak; De Paniekzaaiers"],
-[2006,"Heart Of Glass","Blondie"],
+[1975,"Foxie Foxtrot","Nico Haak; De Paniekzaaiers"],
+[1979,"Heart Of Glass","Blondie"],
 [2001,"All For You","Janet Jackson"],
-[2012,"Wouldn't It Be Nice","The Beach Boys"],
+[1966,"Wouldn't It Be Nice","The Beach Boys"],
 [1978,"Da Ya Think I'm Sexy?","Rod Stewart"],
-[2013,"Another Love","Tom Odell"],
+[2012,"Another Love","Tom Odell"],
 [1993,"Blijf Bij Mij","Ruth Jacott; Paul de Leeuw"],
 [2010,"They Don't Play Our Love Song Anymore","Anita Meyer"],
 [1999,"Let's Get Loud","Jennifer Lopez"],
 [2002,"A Thousand Miles","Vanessa Carlton"],
-[1990,"More Than Words","Extreme"],
-[1992,"Stand By Your Man","Tammy Wynette"],
-[2004,"It's All Over Now - Original Single Mono Version","The Rolling Stones"],
+[1991,"More Than Words","Extreme"],
+[1968,"Stand By Your Man","Tammy Wynette"],
+[1964,"It's All Over Now","The Rolling Stones"],
 [1973,"Dream On","Aerosmith"],
 [2019,"Cruel Summer","Taylor Swift"],
-[1960,"Summertime Blues","Eddie Cochran"],
+[1958,"Summertime Blues","Eddie Cochran"],
 [2007,"Apologize","OneRepublic"],
 [1976,"Kiss and Say Goodbye","The Manhattans"],
-[2006,"What Goes Around...Comes Around - Radio Edit","Justin Timberlake"],
-[2024,"Austin (Boots Stop Workin')","Dasha"],
-[1992,"Two Can Play That Game - Radio Edit","Bobby Brown; K-Klass"],
+[2006,"What Goes Around...Comes Around","Justin Timberlake"],
+[2023,"Austin (Boots Stop Workin')","Dasha"],
+[1992,"Two Can Play That Game","Bobby Brown; K-Klass"],
 [1957,"That'll Be The Day","Buddy Holly; The Crickets"],
 [1988,"Teardrops","Womack & Womack"],
 [1992,"Would I Lie To You?","Charles & Eddie"],
 [1984,"Forever Young","Alphaville"],
-[1998,"Binnen Zonder Kloppen","De Dijk"],
+[1985,"Binnen Zonder Kloppen","De Dijk"],
 [2018,"IJskoud","Nielson"],
-[1989,"The Reflex","Duran Duran"],
-[1984,"Let's Hear It for the Boy - From Footloose Soundtrack","Deniece Williams"],
+[1984,"The Reflex","Duran Duran"],
+[1984,"Let's Hear It for the Boy","Deniece Williams"],
 [1990,"All I Wanna Do Is Make Love To You","Heart"],
-[1999,"Jesus He Knows Me","Genesis"],
+[1992,"Jesus He Knows Me","Genesis"],
 [1986,"Livin' On A Prayer","Bon Jovi"],
-[1997,"'t Dondert En 't Bliksemt","Guus Meeuwis; Vagant"],
+[1998,"'t Dondert En 't Bliksemt","Guus Meeuwis; Vagant"],
 [2025,"WHERE IS MY HUSBAND!","RAYE"],
-[2010,"Back It Up","Caro Emerald"],
-[1999,"Boom, Boom, Boom, Boom!!","Vengaboys"],
-[2006,"The Wall Street Shuffle","10cc"],
+[2009,"Back It Up","Caro Emerald"],
+[1998,"Boom, Boom, Boom, Boom!!","Vengaboys"],
+[1974,"The Wall Street Shuffle","10cc"],
 [1996,"I Love You Always Forever","Donna Lewis"],
-[2012,"Sunrise","Simply Red"],
+[2003,"Sunrise","Simply Red"],
 [1998,"Liefs Uit Londen","BLØF"],
-[2004,"Blue Velvet","Bobby Vinton"],
+[1963,"Blue Velvet","Bobby Vinton"],
 [2014,"Problem","Ariana Grande; Iggy Azalea"],
-[2001,"Independent Women, Pt. 1","Destiny's Child"],
+[2000,"Independent Women, Pt. 1","Destiny's Child"],
 [2015,"What Do You Mean?","Justin Bieber"],
 [1984,"Drive","The Cars"],
 [2004,"Boulevard of Broken Dreams","Green Day"],
 [1963,"(You're The) Devil in Disguise","Elvis Presley"],
 [2005,"Het Land Van","Lange Frans; Baas B"],
 [2017,"Sign of the Times","Harry Styles"],
-[1971,"Family Affair - Single Version","Sly & The Family Stone"],
-[2008,"Thriller","Michael Jackson"],
+[1971,"Family Affair","Sly & The Family Stone"],
+[1982,"Thriller","Michael Jackson"],
 [2004,"Chariot","Gavin DeGraw"],
 [1997,"Stop","Spice Girls"],
-[2010,"Sophietje","Johnny Lion"],
-[1998,"Got the Feelin' - Radio Edit","Five"],
-[2001,"Via Con Dios","Les Paul & Mary Ford"],
+[1965,"Sophietje","Johnny Lion"],
+[1998,"Got the Feelin'","Five"],
+[1953,"Via Con Dios","Les Paul & Mary Ford"],
 [2026,"Zwoele Zomernachten","Rutger van Barneveld"]
 ];
 
@@ -375,7 +373,7 @@ let score2=0;
 let activePlayer=1;
 let checked=false;
 
-const SAVE_KEY='musicBattleSaveV7';
+const SAVE_KEY='musicBattleSaveV8';
 
 function saveBattleState(){
  if(!playlist.length || current>=playlist.length)return;
@@ -387,11 +385,8 @@ function saveBattleState(){
   year:document.getElementById('answerYear').value,
   result:document.getElementById('answerResult').innerHTML
  };
- try{
-  localStorage.setItem(SAVE_KEY,JSON.stringify(state));
- }catch(error){
-  console.log('Opslaan is niet gelukt:',error);
- }
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}
+ catch(error){console.log('Opslaan is niet gelukt:',error);}
 }
 
 function selectEdition(element,name){
@@ -409,51 +404,31 @@ function choose(element,value,type){
 
 function startGame(){
  const message=document.getElementById('message');
- if(!edition){
-  message.textContent='Kies eerst een Edition!';
-  return;
- }
+ if(!edition){message.textContent='Kies eerst een Edition!';return;}
  if(edition!=='Flying Mic'){
   message.textContent='De muziekbibliotheek van '+edition+' voegen we later toe. Flying Mic is nu klaar om te spelen!';
   return;
  }
-
  localStorage.removeItem(SAVE_KEY);
  playlist=songs.map(song=>[...song]);
-
- if(amount!=='Onbeperkt'){
-  playlist=playlist.slice(0,Number(amount));
- }
-
- current=0;
- score1=0;
- score2=0;
- activePlayer=1;
- checked=false;
-
+ if(amount!=='Onbeperkt')playlist=playlist.slice(0,Number(amount));
+ current=0;score1=0;score2=0;activePlayer=1;checked=false;
  document.getElementById('score1').textContent='0';
  document.getElementById('score2').textContent='0';
  document.getElementById('player2score').classList.toggle('hidden',mode!=='2 spelers');
  document.getElementById('home').classList.add('hidden');
  document.getElementById('library').classList.add('hidden');
  document.getElementById('game').classList.remove('hidden');
-
  showSong();
  saveBattleState();
 }
 
 function showSong(){
- if(current>=playlist.length){
-  finishGame();
-  return;
- }
+ if(current>=playlist.length){finishGame();return;}
  checked=false;
- const song=playlist[current];
-
  document.getElementById('progress').textContent=
   'Nummer '+(current+1)+' van '+playlist.length+
   (mode==='2 spelers'?' • Beurt van speler '+activePlayer:'');
-
  document.getElementById('trackNumber').textContent='🎵 NUMMER '+(current+1);
  document.getElementById('answerTitle').value='';
  document.getElementById('answerArtist').value='';
@@ -466,12 +441,29 @@ function showSong(){
  saveBattleState();
 }
 
+/* Maakt hoofdletters, accenten, leestekens en spaties minder belangrijk. */
 function normalize(value){
  return String(value||'')
   .toLowerCase()
   .normalize('NFD')
   .replace(/[\u0300-\u036f]/g,'')
+  .replace(/p!nk/g,'pink')
+  .replace(/\ben\b/g,'')
+  .replace(/&/g,'')
   .replace(/[^a-z0-9]/g,'');
+}
+
+function editDistance(a,b){
+ const matrix=[];
+ for(let i=0;i<=a.length;i++)matrix[i]=[i];
+ for(let j=0;j<=b.length;j++)matrix[0][j]=j;
+ for(let i=1;i<=a.length;i++){
+  for(let j=1;j<=b.length;j++){
+   const cost=a[i-1]===b[j-1]?0:1;
+   matrix[i][j]=Math.min(matrix[i-1][j]+1,matrix[i][j-1]+1,matrix[i-1][j-1]+cost);
+  }
+ }
+ return matrix[a.length][b.length];
 }
 
 function isCloseMatch(answer,correct){
@@ -485,27 +477,15 @@ function isCloseMatch(answer,correct){
  return false;
 }
 
-function editDistance(a,b){
- const matrix=[];
- for(let i=0;i<=a.length;i++)matrix[i]=[i];
- for(let j=0;j<=b.length;j++)matrix[0][j]=j;
- for(let i=1;i<=a.length;i++){
-  for(let j=1;j<=b.length;j++){
-   const cost=a[i-1]===b[j-1]?0:1;
-   matrix[i][j]=Math.min(
-    matrix[i-1][j]+1,
-    matrix[i][j-1]+1,
-    matrix[i-1][j-1]+cost
-   );
-  }
- }
- return matrix[a.length][b.length];
-}
-
+/* Negeert remaster- en versieaanduidingen en maakt tekst tussen haakjes optioneel. */
 function titleVariants(title){
- const variants=[title];
- variants.push(title.replace(/\([^)]*\)/g,' '));
- variants.push(title.replace(/[()]/g,' '));
+ let cleaned=String(title||'')
+  .replace(/\s*[-–—]\s*(\d{4}\s*)?(remaster|reissue|radio edit|single version|single edit|album version).*$/i,'')
+  .replace(/\s*\((?:\d{4}\s*)?(?:remaster|reissue|radio edit|single version|single edit|album version)[^)]*\)/gi,'');
+ const variants=[cleaned];
+ variants.push(cleaned.replace(/\([^)]*\)/g,' '));
+ variants.push(cleaned.replace(/[()]/g,' '));
+ variants.push(cleaned.replace(/\([^)]*\)/g,' ').replace(/[-–—].*$/,''));
  return [...new Set(variants)];
 }
 
@@ -523,27 +503,21 @@ function artistMatches(answer,artists){
 
 function checkAnswer(){
  if(checked)return;
- if(!playlist.length || !playlist[current]){
+ if(!playlist.length||!playlist[current]){
   alert('Er is geen huidig nummer gevonden. Start een nieuw spel.');
   return;
  }
-
  const song=playlist[current];
  const enteredTitle=document.getElementById('answerTitle').value;
  const enteredArtist=document.getElementById('answerArtist').value;
  const enteredYear=document.getElementById('answerYear').value;
-
  const titleOK=titleMatches(enteredTitle,song[1]);
  const artistOK=artistMatches(enteredArtist,song[2]);
  const yearOK=Number(enteredYear)===Number(song[0]);
  const points=(titleOK?1:0)+(artistOK?1:0)+(yearOK?1:0);
-
- if(activePlayer===1)score1+=points;
- else score2+=points;
-
+ if(activePlayer===1)score1+=points;else score2+=points;
  document.getElementById('score1').textContent=score1;
  document.getElementById('score2').textContent=score2;
-
  const result=document.getElementById('answerResult');
  result.classList.remove('hidden');
  result.innerHTML=
@@ -552,7 +526,6 @@ function checkAnswer(){
   'Artiest: '+escapeHTML(song[2])+' '+mark(artistOK)+'<br>'+
   'Jaartal: '+song[0]+' '+mark(yearOK)+
   '<hr>Je verdient <strong>'+points+' van de 3 punten</strong>.';
-
  checked=true;
  document.getElementById('checkButton').classList.add('hidden');
  document.getElementById('nextButton').classList.remove('hidden');
